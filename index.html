@@ -628,9 +628,9 @@
       <span class="dot"></span>
       <span>Active since May 7, 2026</span>
       <span class="sep">·</span>
-      <span>v0.4.2</span>
+      <span>v1.6</span>
       <span class="sep">·</span>
-      <span>$54 USDC pilot</span>
+      <span>397 paper trades</span>
     </div>
     <h1 class="hero-title">popoly-bot<span class="caret">_</span></h1>
     <p class="hero-tag">An open-source autonomous trading bot for Polymarket.<br />Built on <em>information theory</em>, not gut feeling.</p>
@@ -649,8 +649,8 @@
 
     <div class="hero-stat-row">
       <div class="hero-stat"><div class="v" data-count="37000" data-suffix="+">0</div><div class="l">Markets indexed</div></div>
-      <div class="hero-stat"><div class="v" data-count="15">0</div><div class="l">Elite wallets</div></div>
-      <div class="hero-stat"><div class="v" data-count="11">0</div><div class="l">Telegram feeds</div></div>
+      <div class="hero-stat"><div class="v" data-count="13">0</div><div class="l">Elite wallets</div></div>
+      <div class="hero-stat"><div class="v" data-count="14">0</div><div class="l">Telegram feeds</div></div>
       <div class="hero-stat"><div class="v">2m / 6h</div><div class="l">Pipeline / Learn</div></div>
     </div>
   </div>
@@ -679,12 +679,12 @@
       <div class="pipe-cell">
         <div class="pipe-num">01 · INGEST</div>
         <div class="pipe-label">TIER-0 Sources</div>
-        <p class="pipe-desc">Reuters, AP, BBC, NYT RSS plus 11 Telegram channels covering geopolitics, macro, and Fed activity.</p>
+        <p class="pipe-desc">Reuters, AP, BBC, NYT RSS plus 14 Telegram channels covering geopolitics, macro, and Fed activity.</p>
       </div>
       <div class="pipe-cell">
         <div class="pipe-num">02 · INGEST</div>
         <div class="pipe-label">Elite Wallets</div>
-        <p class="pipe-desc">15+ wallets scored per niche — Iran, Russia/Ukraine, Israel/Hamas, Fed/Macro — by proven track record.</p>
+        <p class="pipe-desc">13+ wallets scored per niche — Iran, Russia/Ukraine, Israel/Hamas, Fed/Macro — by proven track record.</p>
       </div>
       <div class="pipe-cell">
         <div class="pipe-num">03 · FILTER</div>
@@ -724,15 +724,16 @@
 
     <div class="feat-grid">
       <article class="card">
-        <div class="card-tag"><span class="sq"></span>profiles</div>
-        <h3>Trade Profiles<br />SCALP · SWING · HOLD</h3>
-        <p>Trades are auto-classified by days-to-resolution. Each profile carries independent take-profit, stop-hard, stop-soft, and max-hold rules. Win rate is tracked per profile, enabling future dynamic allocation.</p>
+        <div class="card-tag"><span class="sq"></span>exits</div>
+        <h3>Calibrated Exit Zones</h3>
+        <p>Exits adapt to the entry probability instead of one flat take/stop. A 5% longshot and a 70% favorite get different rules, so winners run and losers cut early. Calibrated on a backtest of 304 closed trades.</p>
         <table class="mini-table">
-          <thead><tr><th>Profile</th><th>Dur.</th><th>TP</th><th>SL</th><th>Max</th></tr></thead>
+          <thead><tr><th>Zone</th><th>Entry</th><th>Take</th><th>Stop</th></tr></thead>
           <tbody>
-            <tr><td class="profile">SCALP</td><td>&lt; 7d</td><td class="pos">+8%</td><td class="neg">-15%</td><td>12h</td></tr>
-            <tr><td class="profile">SWING</td><td>7–30d</td><td class="pos">+15%</td><td class="neg">-20%</td><td>72h</td></tr>
-            <tr><td class="profile">HOLD</td><td>&gt; 30d</td><td class="pos">+25%</td><td class="neg">-25%</td><td>720h</td></tr>
+            <tr><td class="profile">lottery</td><td>&lt; 0.10</td><td class="pos">+120%</td><td class="neg">-40%</td></tr>
+            <tr><td class="profile">speculative</td><td>0.10–0.30</td><td class="pos">+55%</td><td class="neg">-22%</td></tr>
+            <tr><td class="profile">mid</td><td>0.30–0.70</td><td class="pos">+20%</td><td class="neg">-10%</td></tr>
+            <tr><td class="profile">high prob</td><td>&gt; 0.70</td><td class="pos">+6%</td><td class="neg">-5%</td></tr>
           </tbody>
         </table>
       </article>
@@ -790,7 +791,7 @@
       <div class="term-body">
 <div class="term-group">
 <div class="hdr">L1 &nbsp;<span class="com"># real-time</span></div>
-<div class="term-row"><span class="fn">telegram_fetcher.py</span><span class="spc">11 Telegram channels <span class="arrow">→</span> <span class="out">news_queue.jsonl</span></span></div>
+<div class="term-row"><span class="fn">telegram_fetcher.py</span><span class="spc">14 Telegram channels <span class="arrow">→</span> <span class="out">news_queue.jsonl</span></span></div>
 </div>
 
 <div class="term-group">
@@ -818,9 +819,12 @@
 <div class="hdr">Support</div>
 <div class="term-row"><span class="fn">context_manager.py</span><span class="spc">Structured LLM memory (wallet history, source accuracy)</span></div>
 <div class="term-row"><span class="fn">information_edge.py</span><span class="spc">KL divergence, entropy, insider detection</span></div>
-<div class="term-row"><span class="fn">real_executor.py</span><span class="spc">Live order execution via Polymarket CLOB</span></div>
+<div class="term-row"><span class="fn">signal_fusion.py</span><span class="spc">Fuses wallet + news + TIER-0 signals into one decision</span></div>
+<div class="term-row"><span class="fn">audit_sentinel.py</span><span class="spc">Watches scheduled VPS tasks, auto-retries failures before alerting</span></div>
+<div class="term-row"><span class="fn">compute_team_stats.py</span><span class="spc">Per-team win-rate stats by niche</span></div>
+<div class="term-row"><span class="fn">trading_engine.py</span><span class="spc">Order execution via Polymarket CLOB (FOK / GTC / FAK)</span></div>
 <div class="term-row"><span class="fn">market_cache.py</span><span class="spc">37,000+ markets indexed locally</span></div>
-<div class="term-row"><span class="fn">dashboard.py</span><span class="spc">Streamlit — 7 views including <span style="color:var(--green)">Real Money</span></span></div>
+<div class="term-row"><span class="fn">dashboard.py</span><span class="spc">Streamlit — multi-view paper performance dashboard</span></div>
 </div>
       </div>
     </div>
@@ -851,12 +855,12 @@
         <div class="sub">cached locally · market_cache.py</div>
       </div>
       <div class="metric">
-        <div class="num"><span data-count="15">0</span></div>
+        <div class="num"><span data-count="13">0</span></div>
         <div class="label">Elite wallets tracked</div>
         <div class="sub">active · per-niche scored</div>
       </div>
       <div class="metric">
-        <div class="num"><span data-count="11">0</span></div>
+        <div class="num"><span data-count="14">0</span></div>
         <div class="label">Telegram channels</div>
         <div class="sub">geopolitics · macro · Fed</div>
       </div>
@@ -876,24 +880,24 @@
         <div class="sub">each with own threshold</div>
       </div>
       <div class="metric">
-        <div class="num"><span data-count="67" data-prefix="+">0</span><span class="unit">%</span></div>
-        <div class="label">Paper trading return</div>
-        <div class="sub">from $5,000 initial</div>
+        <div class="num">66.9<span class="unit">%</span></div>
+        <div class="label">SWING win rate</div>
+        <div class="sub">N=397 · paper · as of Jun 1</div>
       </div>
       <div class="metric">
-        <div class="num"><span data-count="83">0</span><span class="unit">%</span></div>
-        <div class="label">COMBINED win rate*</div>
-        <div class="sub">*N=6 · not statistically significant</div>
+        <div class="num">66.8<span class="unit">%</span></div>
+        <div class="label">EMA win rate</div>
+        <div class="sub">paper · all profiles blended</div>
       </div>
       <div class="metric">
-        <div class="num">$<span data-count="54">0</span><span class="unit"> USDC</span></div>
-        <div class="label">Real money pilot</div>
-        <div class="sub">live · real_executor.py</div>
+        <div class="num"><span data-count="397">0</span></div>
+        <div class="label">Trades evaluated</div>
+        <div class="sub">paper track record</div>
       </div>
     </div>
 
     <div class="disclaimer">
-      <strong>// disclaimer</strong> &nbsp;Paper trading results. Small sample sizes. Past performance does not guarantee future results. This is not financial advice.
+      <strong>// disclaimer</strong> &nbsp;Simulated (paper) track record. Past performance does not guarantee future results. This is not financial advice.
     </div>
   </div>
 </section>
@@ -912,6 +916,14 @@
     </div>
     <div class="timeline">
       <div class="tl-item">
+        <div class="tl-date">Jun · 2026</div>
+        <div class="tl-body">v1.6 — Wallet-First Signal Architecture. <code>audit_sentinel.py</code> auto-retries failed VPS tasks before alerting; per-team win-rate stats pipeline live.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">May 20 · 2026</div>
+        <div class="tl-body">Calibrated exit zones — exits adapt to entry probability, backtested on 304 closed trades.</div>
+      </div>
+      <div class="tl-item">
         <div class="tl-date">May 12 · 2026</div>
         <div class="tl-body"><code>context_manager.py</code> — LLM memory layer: wallet history + source accuracy injected into every prompt.</div>
       </div>
@@ -922,10 +934,6 @@
       <div class="tl-item">
         <div class="tl-date">May 12 · 2026</div>
         <div class="tl-body">Trade Profile System — SCALP / SWING / HOLD with independent exit rules and per-profile learning.</div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">May 11 · 2026</div>
-        <div class="tl-body">Real money mode activated — <code>real_executor.py</code> live with $54 USDC pilot.</div>
       </div>
       <div class="tl-item">
         <div class="tl-date">May 10 · 2026</div>
@@ -957,16 +965,16 @@
   <div class="wrap">
     <span class="sec-label">roadmap</span>
     <h2 class="sec-title">What's shipped. What's next.</h2>
-    <p class="sec-sub">Status as of May 13, 2026.</p>
+    <p class="sec-sub">Status as of June 2026.</p>
 
     <div class="roadmap">
       <div class="rm-row"><span class="rm-state done">✓</span><div class="rm-text">KL Divergence edge gate <span class="meta">shipped · information_edge.py</span></div></div>
       <div class="rm-row"><span class="rm-state done">✓</span><div class="rm-text">Trade profiles — SCALP / SWING / HOLD <span class="meta">shipped · independent exit rules</span></div></div>
       <div class="rm-row"><span class="rm-state done">✓</span><div class="rm-text">Adaptive weights — gradient ascent on P&amp;L <span class="meta">shipped · learning rate 0.05</span></div></div>
-      <div class="rm-row"><span class="rm-state done">✓</span><div class="rm-text">Real money executor <span class="meta">shipped · $54 USDC pilot live</span></div></div>
+      <div class="rm-row"><span class="rm-state done">✓</span><div class="rm-text">Calibrated exit zones — probability-based take/stop <span class="meta">shipped · backtested on 304 trades</span></div></div>
       <div class="rm-row"><span class="rm-state done">✓</span><div class="rm-text">Context Manager — LLM memory layer <span class="meta">shipped May 12</span></div></div>
       <div class="rm-row"><span class="rm-state wip">↻</span><div class="rm-text">Multi-agent architecture <span class="meta">in progress · autonomous + interactive (Telegram Q&amp;A) + watchlist agents</span></div></div>
-      <div class="rm-row"><span class="rm-state wip">↻</span><div class="rm-text">Scale real money <span class="meta">in progress · trigger: 30+ COMBINED trades with WR ≥ 60%</span></div></div>
+      <div class="rm-row"><span class="rm-state wip">↻</span><div class="rm-text">Market Duration Scoring <span class="meta">in progress · phase 20</span></div></div>
       <div class="rm-row"><span class="rm-state todo">○</span><div class="rm-text">Market discovery via Gamma API semantic search <span class="meta">planned · replaces LLM keyword guessing</span></div></div>
       <div class="rm-row"><span class="rm-state todo">○</span><div class="rm-text">Insider detection → Telegram alerts <span class="meta">planned · entropy collapse trigger</span></div></div>
     </div>
